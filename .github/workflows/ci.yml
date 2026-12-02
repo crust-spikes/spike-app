@@ -1,0 +1,13 @@
+name: ci
+on:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The test of the limiter
+        run: |
+          for i in $(seq 1 300); do echo "line $i"; done
+          if [ -f FAIL ]; then echo "the test of the limiter failed"; exit 1; fi
+          echo "the test of the limiter passed"
